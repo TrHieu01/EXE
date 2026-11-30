@@ -118,10 +118,11 @@ class UserCreate(UserBase):
 
     @field_validator("email")
     @classmethod
-    def validate_gmail_email(cls, value: str) -> str:
+    def validate_email(cls, value: str) -> str:
+        # Any email provider is accepted; only the basic shape is checked.
         value = value.strip().lower()
-        if not re.fullmatch(r"[^@\s]+@gmail\.com", value):
-            raise ValueError("Chỉ chấp nhận email có đuôi @gmail.com")
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", value):
+            raise ValueError("Email không hợp lệ")
         return value
 
     @field_validator("district")

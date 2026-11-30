@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { UserPlus, CheckCircle, Eye, EyeOff } from 'lucide-react';
-import { validateGmailEmail, validatePassword } from '../../../shared/utils/validators';
+import { validateEmail, validatePassword } from '../../../shared/utils/validators';
 
 import { useAuth } from '../../../shared/context/AuthContext';
 import TermsCheckbox from './TermsCheckbox';
@@ -118,7 +118,7 @@ function RegisterForm({ onShowLogin }) {
     e.preventDefault();
     const errs = {};
     if (!form.name.trim()) errs.name = 'Vui lòng nhập họ và tên';
-    const emailErr = validateGmailEmail(form.email);
+    const emailErr = validateEmail(form.email.trim());
     if (emailErr) errs.email = emailErr;
 
     const pwErr = validatePassword(form.password);
@@ -213,9 +213,9 @@ function RegisterForm({ onShowLogin }) {
               onChange={onChange('email')}
               onBlur={() => {
                 if (!form.email) return;
-                setErrors((current) => ({ ...current, email: validateGmailEmail(form.email) || '' }));
+                setErrors((current) => ({ ...current, email: validateEmail(form.email.trim()) || '' }));
               }}
-              placeholder="you@gmail.com"
+              placeholder="you@email.com"
               className={inputCls('email')}
             />
             {errors.email && <p className="text-red-300 text-[10px] mt-0.5 sm:mt-1 pl-1 font-medium">{errors.email}</p>}
